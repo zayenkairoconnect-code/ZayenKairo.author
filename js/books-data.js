@@ -290,6 +290,57 @@ It is intended for beginners who want to become familiar with Kali Linux and bui
     isbn: "",
     publisher: "",
     edition: "1st"
-  }
+  },
 
+  /* =====================================
+     06. Linux für Einsteiger
+  ===================================== */
+
+  {
+    title: "Linux für Einsteiger ",
+
+    // subtitle:
+    //   "The Complete Practical Guide to Master Claude, Build AI Workflows, Automate Real Work, and 10X Your Productivity",
+
+    category: "Operating System",
+
+    description:
+      "Der Linux Survival Guide (2026 Edition) ist ein praxisorientierter Leitfaden für alle, die Linux von Grund auf verstehen und sicher anwenden möchten.",
+
+    fullDescription: `
+ Von den ersten Schritten und wichtigen Terminal-Befehlen bis hin zu Dateiverwaltung, Benutzerrechten, Netzwerken und Automatisierung vermittelt dieses Buch verständliches Wissen anhand praktischer Beispiele. Statt sich in komplizierter Theorie zu verlieren, konzentriert es sich auf Fähigkeiten, die du im IT-Alltag wirklich brauchst. Mit übersichtlichen Erklärungen, hilfreichen Cheat Sheets und praktischen Skripten ist es der ideale Einstieg in die Welt von Linux.
+`,
+
+    cover: "images/books/GLinux.jpeg",
+    amazonUrl: "https://www.amazon.com/dp/B0HKWD6F8F",
+
+    featured: false,
+
+    formats: {
+      Kindle: {
+        price: '€0.89',
+        amazonUrl: "https://www.amazon.com/dp/B0HKWD6F8F"
+      },
+
+      Paperback: {
+        price: '€19.99',
+        amazonUrl: "https://www.amazon.com/dp/B0HLY44DBS"
+      },
+
+      Hardcover: {
+        price: "Soon",
+        amazonUrl: ""
+      }
+    },
+
+    price: "",
+    currency: "INR",
+    format: "Paperback",
+    releaseDate: "24 September 2026",
+    pages: "329",
+    language: "German",
+    isbn: "",
+    publisher: "",
+    edition: "1st"
+  }
 ];

@@ -22,14 +22,41 @@ document.addEventListener("DOMContentLoaded", () => {
     return /^https:\/\/(www\.)?amazon\.[a-z.]+\/.+/i.test(url) ? url : "";
   };
 
-  const money = value => {
-    if (value === "" || value === null || value === undefined) return "Coming Soon";
-    const amount = Number(value);
-    if (!Number.isFinite(amount)) return "Coming Soon";
-    return new Intl.NumberFormat("en-US", {
-      style: "currency", currency: "USD"
+ const money = (value, currency = "USD") => {
+  if (value === "" || value === null || value === undefined) {
+    return "Coming Soon";
+  }
+
+  if (typeof value === "string") {
+    const text = value.trim();
+
+    if (!text || /^(soon|coming soon)$/i.test(text)) {
+      return "Coming Soon";
+    }
+
+    // Keep prices with a currency symbol exactly as entered.
+    if (/[₹$€£¥]/.test(text)) {
+      return text;
+    }
+
+    value = text;
+  }
+
+  const amount = Number(value);
+
+  if (!Number.isFinite(amount)) {
+    return "Coming Soon";
+  }
+
+  try {
+    return new Intl.NumberFormat("en-IN", {
+      style: "currency",
+      currency
     }).format(amount);
-  };
+  } catch {
+    return String(value);
+  }
+};
 
   const getFormats = book => {
     // Preferred structure: book.formats = { Kindle: { price, amazonUrl }, ... }
@@ -143,7 +170,7 @@ document.addEventListener("DOMContentLoaded", () => {
           </div>
           <div class="shelf-selected-format">
             <span class="selected-format-name">${escapeHTML(initialFormat.name)}</span>
-            <strong class="selected-format-price">${money(initialFormat.price)}</strong>
+            <strong class="selected-format-price">${money(initialFormat.price, book.currency)}</strong>
           </div>
         </section>
 
@@ -218,7 +245,7 @@ document.addEventListener("DOMContentLoaded", () => {
         { duration: 400, easing: "ease-out" }
       );
 
-      priceElement.textContent = money(selected.price);
+      priceElement.textContent = money(selected.price, book.currency);
 
       if (selected.amazonUrl) {
         amazonLink.href = selected.amazonUrl;
