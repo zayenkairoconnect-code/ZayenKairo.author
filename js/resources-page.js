@@ -18,7 +18,9 @@ document.addEventListener("DOMContentLoaded", () => {
     downloadButton.addEventListener("click", () => {
 
       const resourceName =
-        card.querySelector("h3")?.textContent.trim() || "Unknown Resource";
+        downloadButton.dataset.resourceName ||
+        card.querySelector("h3")?.textContent.trim() ||
+        "Unknown Resource";
 
       const resourceCategory =
         card.querySelector(".resource-category")?.textContent.trim() || "Uncategorized";
