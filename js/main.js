@@ -104,8 +104,8 @@ if (newsletter) {
         throw new Error(result.message || "Unable to submit your subscription.");
       }
 
-      message.textContent = result.message;
-      form.reset();
+      message.textContent = "Thank you for your interest. Please check your inbox.";
+form.reset();
 
     } catch (error) {
       message.textContent =
