@@ -39,7 +39,7 @@ if (!env.MAILERLITE_GROUP_ID) {
     // Quietly discard automated submissions caught by the honeypot.
     if (body.website) {
       return jsonResponse({
-        message: "Thank you for your interest. Please check your inbox."
+        message: "Thanks for subscribing. Good things are coming your way!"
       });
     }
 
