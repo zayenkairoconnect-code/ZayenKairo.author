@@ -105,7 +105,10 @@ if (newsletter) {
       }
 
       message.textContent = "Thanks for subscribing. Good things are coming your way!";
-form.reset();
+      form.reset();
+
+      // Trigger celebration animation after successful subscription
+      showSubscribeCelebration();
 
     } catch (error) {
       message.textContent =
@@ -196,3 +199,90 @@ form.reset();
     });
   }
 })();
+
+
+/* =========================================
+   PREMIUM NEWSLETTER SUCCESS CELEBRATION
+========================================= */
+
+function showSubscribeCelebration() {
+
+  if (document.querySelector(".subscribe-celebration")) return;
+
+  const overlay = document.createElement("div");
+  overlay.className = "subscribe-celebration";
+
+  overlay.innerHTML = `
+    <div class="celebration-glow"></div>
+    <div class="celebration-ring ring-one"></div>
+    <div class="celebration-ring ring-two"></div>
+
+    <div class="celebration-content">
+
+      <div class="celebration-kicker">
+        A NEW CHAPTER BEGINS
+      </div>
+
+      <div class="celebration-gift">
+        <div class="gift-sparkle">✦</div>
+        <div class="gift-lid">
+          <span></span>
+        </div>
+        <div class="gift-box">
+          <span class="gift-ribbon"></span>
+        </div>
+        <div class="gift-bow">✧</div>
+      </div>
+
+      <div class="celebration-check">✓</div>
+
+      <p class="celebration-label">SUBSCRIPTION CONFIRMED</p>
+
+      <h2>
+        You're on the
+        <em>list.</em>
+      </h2>
+
+      <p class="celebration-description">
+        Thank you for joining me.
+        Expect useful ideas, fresh knowledge
+        and something worth reading.
+      </p>
+
+      <div class="celebration-divider">
+        <span></span> ✦ <span></span>
+      </div>
+
+      <p class="celebration-footer">
+        HERE'S TO WHAT'S NEXT.
+      </p>
+
+    </div>
+
+    <div class="celebration-particles" aria-hidden="true">
+      ${Array.from({ length: 90 }, (_, i) => `
+        <span style="
+          --x:${Math.random() * 100}%;
+          --delay:${Math.random() * 1.1}s;
+          --duration:${1.5 + Math.random() * 2}s;
+          --rotation:${Math.random() * 900}deg;
+          --size:${4 + Math.random() * 8}px;
+        "></span>
+      `).join("")}
+    </div>
+  `;
+
+  document.body.appendChild(overlay);
+  document.body.classList.add("celebration-active");
+
+  window.setTimeout(() => {
+    overlay.classList.add("celebration-hide");
+
+    window.setTimeout(() => {
+      overlay.remove();
+      document.body.classList.remove("celebration-active");
+    }, 700);
+
+  }, 3500);
+}
+
